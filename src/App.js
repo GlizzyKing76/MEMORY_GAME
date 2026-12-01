@@ -3,11 +3,11 @@ import Card from "./components/Card";
 import { useState, useRef } from "react";
 
 const cardImages = [
-  { src: "A", matched: false },
-  { src: "B", matched: false },
-  { src: "C", matched: false },
-  { src: "D", matched: false },
-  { src: "E", matched: false },
+  { src: "A", suit: "♠", color: "black", matched: false },
+  { src: "B", suit: "♥", color: "red", matched: false },
+  { src: "C", suit: "♦", color: "red", matched: false },
+  { src: "D", suit: "♣", color: "black", matched: false },
+  { src: "E", suit: "♠", color: "black", matched: false },
 ];
 
 function App() {
@@ -89,20 +89,30 @@ function App() {
 
   return (
     <div className="App">
-      <h1>Memory Game</h1>
+      <main className="game-shell">
+        <header className="game-header">
+          <p className="game-kicker">The Card Table</p>
+          <h1>Memory Game</h1>
+          <p className="game-description">
+            Find all five matching pairs.
+          </p>
+        </header>
 
-      <button onClick={shuffleCards}>New Game</button>
+        <button className="new-game" onClick={shuffleCards}>
+          New Game
+        </button>
 
-      <div className="card-grid">
-        {cards.map((card) => (
-          <Card
-            key={card.id}
-            card={card}
-            handleChoice={handleChoice}
-            flipped={card === choiceOne || card === choiceTwo || card.matched}
-          />
-        ))}
-      </div>
+        <div className="card-grid" aria-label="Memory cards">
+          {cards.map((card) => (
+            <Card
+              key={card.id}
+              card={card}
+              handleChoice={handleChoice}
+              flipped={card === choiceOne || card === choiceTwo || card.matched}
+            />
+          ))}
+        </div>
+      </main>
     </div>
   );
 }
