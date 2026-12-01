@@ -10,6 +10,11 @@ const cardImages = [
   { src: "E", suit: "♠", color: "black", matched: false },
 ];
 
+const formatTime = (seconds) =>
+  `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(
+    seconds % 60
+  ).padStart(2, "0")}`;
+
 function App() {
   const [cards, setCards] = useState([]);
   const [choiceOne, setChoiceOne] = useState(null);
@@ -133,10 +138,7 @@ function App() {
           </div>
           <div className="game-timer" role="timer" aria-label="Time elapsed">
             <span className="game-stat-label">Time</span>
-            <span className="game-stat-value">
-              {String(Math.floor(elapsedSeconds / 60)).padStart(2, "0")}:
-              {String(elapsedSeconds % 60).padStart(2, "0")}
-            </span>
+            <span className="game-stat-value">{formatTime(elapsedSeconds)}</span>
           </div>
         </div>
 
@@ -162,6 +164,41 @@ function App() {
             />
           ))}
         </div>
+
+        {gameComplete && (
+          <div className="win-overlay">
+            <section
+              className="win-dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="win-title"
+            >
+              <p className="game-kicker">The Card Table</p>
+              <h2 className="win-title" id="win-title">
+                You Win
+              </h2>
+              <div className="win-results">
+                <div className="win-result">
+                  <span className="win-result-label">Attempts</span>
+                  <span className="win-result-value">{turnCount}</span>
+                </div>
+                <div className="win-result">
+                  <span className="win-result-label">Time</span>
+                  <span className="win-result-value">
+                    {formatTime(elapsedSeconds)}
+                  </span>
+                </div>
+              </div>
+              <button
+                className="new-game"
+                onClick={shuffleCards}
+                autoFocus
+              >
+                New Game
+              </button>
+            </section>
+          </div>
+        )}
       </main>
     </div>
   );

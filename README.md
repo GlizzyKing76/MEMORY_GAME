@@ -8,6 +8,7 @@ A browser-based card matching game built with React. Find all five matching pair
 - Cards are shuffled whenever you start a new game.
 - An attempts counter in the top-left counts each pair of cards selected.
 - A timer in the top-right starts with a new game and stops when all pairs are matched.
+- A win screen displays your final attempts and time, with an option to start another game.
 - Unmatched cards stay visible briefly before turning face down again.
 - Responsive layout for desktop and smaller screens.
 
@@ -37,4 +38,4 @@ You need Node.js and npm installed.
 
 ## How to play
 
-Select **New Game** to shuffle and reveal the cards face down. Each time you select two cards, the attempts counter increases by one. Match all five pairs to finish the game; your final time remains on screen until you start another game.
+Select **New Game** to shuffle and reveal the cards face down. Each time you select two cards, the attempts counter increases by one. Match all five pairs to reveal the win screen with your total attempts and elapsed time. Select **New Game** on the win screen to play again.

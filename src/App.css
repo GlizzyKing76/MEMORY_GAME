@@ -100,6 +100,74 @@
   gap: clamp(12px, 2.5vw, 24px);
 }
 
+.win-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(5, 9, 16, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.win-dialog {
+  width: min(100%, 460px);
+  padding: clamp(28px, 7vw, 48px);
+  border: 1px solid rgba(226, 204, 151, 0.65);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(67, 87, 124, 0.32), transparent 70%),
+    linear-gradient(145deg, #1a2639, #101725);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  text-align: center;
+}
+
+.win-dialog .game-kicker {
+  margin-bottom: 10px;
+}
+
+.win-title {
+  margin: 0;
+  color: #f5f2e9;
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.win-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.win-result {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 10px;
+  border: 1px solid rgba(226, 204, 151, 0.25);
+  border-radius: 14px;
+  background: rgba(9, 14, 24, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+.win-result-label {
+  color: #aab4c5;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.win-result-value {
+  color: #f5f2e9;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
 @media (max-width: 700px) {
   .card-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
