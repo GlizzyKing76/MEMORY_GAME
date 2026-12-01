@@ -1,6 +1,6 @@
 import "./App.css";
 import Card from "./components/Card";
-import { useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const cardImages = [
   { src: "A", suit: "♠", color: "black", matched: false },
@@ -15,9 +15,37 @@ function App() {
   const [choiceOne, setChoiceOne] = useState(null);
   const [choiceTwo, setChoiceTwo] = useState(null);
   const [disabled, setDisabled] = useState(false);
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [timerRunning, setTimerRunning] = useState(false);
 
   // Store the timeout so a new game can cancel it.
   const mismatchTimeout = useRef(null);
+  const gameStartedAt = useRef(null);
+  const gameComplete =
+    cards.length > 0 && cards.every((card) => card.matched);
+
+  useEffect(() => {
+    if (!timerRunning) {
+      return undefined;
+    }
+
+    const intervalId = setInterval(() => {
+      setElapsedSeconds(
+        Math.floor((Date.now() - gameStartedAt.current) / 1000)
+      );
+    }, 1000);
+
+    return () => clearInterval(intervalId);
+  }, [timerRunning]);
+
+  useEffect(() => {
+    if (gameComplete) {
+      setElapsedSeconds(
+        Math.floor((Date.now() - gameStartedAt.current) / 1000)
+      );
+      setTimerRunning(false);
+    }
+  }, [gameComplete]);
 
   const resetTurn = () => {
     setChoiceOne(null);
@@ -40,6 +68,9 @@ function App() {
       }));
 
     setCards(shuffledCards);
+    gameStartedAt.current = Date.now();
+    setElapsedSeconds(0);
+    setTimerRunning(true);
     resetTurn();
   };
 
@@ -90,6 +121,16 @@ function App() {
   return (
     <div className="App">
       <main className="game-shell">
+        <div className="game-toolbar">
+          <div className="game-timer" role="timer" aria-label="Time elapsed">
+            <span className="game-timer-label">Time</span>
+            <span className="game-timer-value">
+              {String(Math.floor(elapsedSeconds / 60)).padStart(2, "0")}:
+              {String(elapsedSeconds % 60).padStart(2, "0")}
+            </span>
+          </div>
+        </div>
+
         <header className="game-header">
           <p className="game-kicker">The Card Table</p>
           <h1>Memory Game</h1>
