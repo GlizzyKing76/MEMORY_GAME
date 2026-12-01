@@ -1,15 +1,149 @@
-.front {
-  display: block;
-  background-color: lightblue;
-  height: 100px;
-  width: 75px;
-  border: solid 2px red;
+.card {
+  width: 100%;
+  max-width: 136px;
+  aspect-ratio: 0.72;
+  justify-self: center;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1000px;
 }
 
-.back {
+.card:focus-visible {
+  outline: 3px solid #e8d39e;
+  outline-offset: 4px;
+}
+
+.card-inner {
+  position: relative;
   display: block;
-  background-color: black;
-  height: 100px;
-  width: 75px;
-  border: solid 2px red;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform-style: preserve-3d;
+  transition: transform 500ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.card.is-flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card:not(.is-flipped):hover .card-inner {
+  transform: translateY(-4px);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-back {
+  place-items: center;
+  border: 1px solid rgba(226, 204, 151, 0.8);
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(80, 100, 133, 0.3), transparent 60%),
+    linear-gradient(145deg, #26354d, #111a2b 75%);
+  box-shadow:
+    inset 0 0 0 5px #172235,
+    inset 0 0 0 6px rgba(226, 204, 151, 0.55),
+    0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.card-back-pattern {
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(226, 204, 151, 0.55);
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 7px,
+      rgba(226, 204, 151, 0.13) 7px 8px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 7px,
+      rgba(226, 204, 151, 0.13) 7px 8px
+    );
+}
+
+.card-back-pattern::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(226, 204, 151, 0.8);
+  background: #1b2940;
+  content: "";
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.card-front {
+  border: 1px solid #d7d2c7;
+  background: linear-gradient(145deg, #fffefa, #f1eee6);
+  box-shadow:
+    inset 0 0 0 4px #fffefa,
+    inset 0 0 0 5px #e4dfd4,
+    0 12px 24px rgba(0, 0, 0, 0.28);
+  color: var(--card-ink);
+  transform: rotateY(180deg);
+}
+
+.card-red {
+  --card-ink: #b52e3b;
+}
+
+.card-black {
+  --card-ink: #172235;
+}
+
+.card-corner {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.8rem, 2vw, 1.05rem);
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.card-corner-bottom {
+  inset: auto 12px 12px auto;
+  transform: rotate(180deg);
+}
+
+.card-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1;
+}
+
+.card-center-suit {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.card-center-rank {
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner {
+    transition: none;
+  }
 }
