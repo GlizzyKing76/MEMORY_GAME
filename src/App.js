@@ -17,6 +17,7 @@ function App() {
   const [disabled, setDisabled] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [timerRunning, setTimerRunning] = useState(false);
+  const [turnCount, setTurnCount] = useState(0);
 
   // Store the timeout so a new game can cancel it.
   const mismatchTimeout = useRef(null);
@@ -24,6 +25,7 @@ function App() {
   const gameComplete =
     cards.length > 0 && cards.every((card) => card.matched);
 
+  // Start the timer when the game starts.
   useEffect(() => {
     if (!timerRunning) {
       return undefined;
@@ -38,6 +40,7 @@ function App() {
     return () => clearInterval(intervalId);
   }, [timerRunning]);
 
+  // Stop the timer when the game is complete.
   useEffect(() => {
     if (gameComplete) {
       setElapsedSeconds(
@@ -71,6 +74,7 @@ function App() {
     gameStartedAt.current = Date.now();
     setElapsedSeconds(0);
     setTimerRunning(true);
+    setTurnCount(0);
     resetTurn();
   };
 
@@ -92,6 +96,7 @@ function App() {
     }
 
     // Second card selected.
+    setTurnCount((count) => count + 1);
     setChoiceTwo(card); //only informs UI
     setDisabled(true);
 
@@ -122,9 +127,13 @@ function App() {
     <div className="App">
       <main className="game-shell">
         <div className="game-toolbar">
+          <div className="game-counter" aria-live="polite">
+            <span className="game-stat-label">Attempts</span>
+            <span className="game-stat-value">{turnCount}</span>
+          </div>
           <div className="game-timer" role="timer" aria-label="Time elapsed">
-            <span className="game-timer-label">Time</span>
-            <span className="game-timer-value">
+            <span className="game-stat-label">Time</span>
+            <span className="game-stat-value">
               {String(Math.floor(elapsedSeconds / 60)).padStart(2, "0")}:
               {String(elapsedSeconds % 60).padStart(2, "0")}
             </span>
